@@ -1,0 +1,365 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    background-color: black;
+    color: white;
+    font-family: "Inter", sans-serif;
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+}
+
+svg, img {
+    display: block;
+    vertical-align: middle;
+}
+
+li  {
+    list-style-type: none;
+}
+
+h2 {
+    margin-bottom: 30px;
+    font-size: 60px;
+    text-size-adjust: 70%;
+    -webkit-text-size-adjust: 70%;
+}
+
+section {
+    scroll-margin-top: 5rem;
+    margin-bottom: 30px;
+}
+
+/* ################### */
+
+.header-nav {
+    --nav-color: white;
+    border-bottom: 2px solid var(--nav-color);
+    box-shadow: 0 0 10px var(--nav-color);
+    padding: 30px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    position: fixed;
+    width: 100%;
+    background-color: black;
+}
+
+.header-nav a {
+    color: white;
+    position: relative;
+    transition: 0.3s;
+}
+
+.header-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 1px;
+    background: var(--color);
+
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: 0.3s;
+}
+
+
+.header-nav:has(a[href$="#pres-section"].selected) {
+    --nav-color: white;
+}
+
+.header-nav:has(a[href$="#proyectos"].selected) {
+    --nav-color: #7CFF6B;
+}
+
+.header-nav:has(a[href$="#tecnologias"].selected) {
+    --nav-color: #4dd2ff;
+}
+
+.header-nav:has(a[href$="#sobre-mi"].selected) {
+    --nav-color: #ff4d4d;
+}
+
+.header-nav a.selected::after {
+    transform: scaleX(0.8);
+}
+
+.header-nav a[href$='#pres-section'].selected {
+    color: var(--color);
+}
+
+.header-nav a[href$='#proyectos'].selected {
+    color: var(--color);
+}
+
+.header-nav a[href$='#tecnologias'].selected {
+    color: var(--color);
+}
+
+.header-nav a[href$='#sobre-mi'].selected {
+    color: var(--color);
+}
+
+
+/* ################### */
+
+#pres-section {
+    padding: 8% 15%;
+    padding-top: 230px;
+    gap: 10%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(252, 252, 252, 0.205);
+    margin-bottom: 100px;
+}
+
+.pres-leftside p:first-child {
+    font-size: 35px;
+    color: rgb(46, 190, 53);
+    line-height: 15px;
+}
+
+.pres-leftside h1 {
+    font-size: 65px;
+}
+
+.pres-leftside h1 + p {
+    font-size: 40px;
+    color: rgb(46, 190, 190);
+    margin-bottom: 20px;
+}
+
+.contact-nav {
+    padding: 10px 0px;
+    margin-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 23px;
+}
+
+.contact-nav a {
+    padding: 5px 21px;
+    color: white;
+    background-color: rgba(255, 255, 255, 0.123);
+    border-radius: 15px 15px;
+    border: 2px solid rgba(255, 255, 255, 0.425);
+    align-items: center;
+    display: inline-flex;
+    gap: 7px;
+    transition: 0.1s;
+}
+
+.contact-nav a:hover  {
+    transition: 0.3s;
+    color: rgb(46, 190, 190);
+    border-color: rgb(46, 190, 190);
+    background-color: black;
+    box-shadow: 0px 0px 7px rgb(46, 190, 190);    
+}
+
+.contact-nav a:active {
+    color: rgb(46, 190, 53);
+    border-color: rgb(46, 190, 53);
+    box-shadow: 0 0 0 rgb(46, 190, 53);
+}
+
+/* ################### */
+
+#sobre-mi {
+    text-align: center;
+}
+
+#sobre-mi h2 {
+    margin-bottom: 60px;
+    background: -webkit-radial-gradient(#ff4d4d, #868686);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ################### */
+
+#proyectos {
+    text-align: center;
+    padding: 10px 10%;
+}
+
+#proyectos h2 {    
+    margin-bottom: 60px;
+    background: -webkit-radial-gradient(rgb(46, 190, 53), #afafaf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.proj-groups {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px 25px;
+}
+
+.proj-groups h4 {
+    margin-top: 10px;
+    font-size: 30px;
+    color: rgb(46, 190, 53);
+}
+
+.proj-groups div {
+    max-width: 520px;
+    background-color: #2f2c2c;
+    border-radius: 20px;
+    box-shadow: 0 0 20px 1px rgb(46, 190, 53);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.proj-groups img {
+    border-radius: 20px 20px 0 0;
+    width: 99.8%;
+}
+
+.proj-groups div>p {
+    padding: 20px;
+    padding-top: 10px;
+    text-align: justify;
+}
+
+.proj-groups ul {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 0 10px;
+    justify-content: center;
+}
+
+.proj-groups ul li {
+    background-color: black;
+    padding: 8px 13px;
+    border: 1px solid white;
+    border-radius: 30px;
+    font-size: 13px;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ################### */
+
+#tecnologias {
+    text-align: center;
+}
+
+#tecnologias h2 {
+    background: -webkit-radial-gradient(rgb(46, 190, 190), #afafaf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.tech-groups h3 {
+    margin-bottom: 30px;
+    font-size: 32PX;
+}
+
+.tech-groups {
+    padding: 30px 10%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10%;
+    row-gap: 50px;    
+}
+
+.tech-groups>div {
+    max-width: 460px;
+   
+}
+
+#tecnologias div ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+    row-gap: 25px;
+}
+
+#tecnologias ul li {
+    padding: 5px 0;
+    flex: 0 0 138px;
+    max-width: 29%;
+    background-color: rgba(216, 201, 201, 0.219);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: 0.3s;
+}
+
+#tecnologias ul li p {
+    margin-top: 5px;
+}
+
+/* ################### */
+
+/* FONDO */
+.star{
+    position: relative;
+    display: flex;
+    z-index: -1;
+}
+
+.star span{
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    background-color: transparent;
+    margin: 0 4px;
+    border-radius: 50%;
+    box-shadow: 0 0 75px 33px rgb(255, 130, 130);
+    animation: animate 10s linear infinite;
+    animation-duration: calc(100s / var(--i));
+}
+
+.star span:nth-child(even) {
+    background-color: transparent;
+        box-shadow: 0 0 75px 33px rgb(130, 255, 130);
+}
+
+@keyframes animate{
+    0% {
+        transform: translateX(var(--startX)) translateY(var(--startY)) scale(0.1);
+        opacity: 0;
+    }
+
+    50% {
+        transform: translateX(var(--startX)) translateY(var(--startY)) scale(0.1);
+        opacity: 0;
+    }
+
+    70% {
+        transform: translateX(var(--startX)) translateY(var(--startY)) scale(0.2);
+        opacity: 1;
+    }
+
+    90% {
+        transform: translateX(var(--startX)) translateY(var(--startY)) scale(0.3);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(var(--startX)) translateY(var(--startY)) scale(0);
+        opacity: 0;
+    }
+}
